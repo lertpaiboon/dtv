@@ -114,47 +114,50 @@ export default function Header() {
         </div>
       </div>
 
-      {mobileMenuOpen && (
-        <div className="mobile-nav" id="mobile-nav">
-          <nav className="container" aria-label="เมนูบนมือถือ">
-            <Link href="/services" onClick={() => setMobileMenuOpen(false)}>
-              บริการทั้งหมด
-            </Link>
-            {serviceCategories.map((cat) => (
-              <Link
-                key={cat.href}
-                href={cat.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="mobile-nav__sublink"
-              >
-                — {cat.label}
-              </Link>
-            ))}
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>
-                {link.label}
-              </Link>
-            ))}
-            <Link className="mobile-nav__contact" href="/contact" onClick={() => setMobileMenuOpen(false)}>
-              ขอใบเสนอราคา / ประเมินราคาฟรี
-            </Link>
-            <a
-              className="mobile-nav__phone mobile-nav__line-link"
-              href="https://line.me/ti/p/DliAyJfUXd"
-              target="_blank"
-              rel="noopener noreferrer"
+      <div
+        className={`mobile-nav${mobileMenuOpen ? ' mobile-nav--open' : ''}`}
+        id="mobile-nav"
+        aria-hidden={!mobileMenuOpen}
+        hidden={!mobileMenuOpen}
+      >
+        <nav className="container" aria-label="เมนูบนมือถือ">
+          <Link href="/services" onClick={() => setMobileMenuOpen(false)}>
+            บริการทั้งหมด
+          </Link>
+          {serviceCategories.map((cat) => (
+            <Link
+              key={cat.href}
+              href={cat.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="mobile-nav__sublink"
             >
-              <MessageCircle aria-hidden="true" /> แอด LINE คุยกับเรา
-            </a>
-            <a className="mobile-nav__phone" href="tel:0991495656">
-              <Phone aria-hidden="true" /> โทร 099-149-5656
-            </a>
-            <a className="mobile-nav__phone" href="tel:0919415656">
-              <Phone aria-hidden="true" /> โทร 091-941-5656
-            </a>
-          </nav>
-        </div>
-      )}
+              — {cat.label}
+            </Link>
+          ))}
+          {navLinks.map((link) => (
+            <Link key={link.href} href={link.href} onClick={() => setMobileMenuOpen(false)}>
+              {link.label}
+            </Link>
+          ))}
+          <Link className="mobile-nav__contact" href="/contact" onClick={() => setMobileMenuOpen(false)}>
+            ขอใบเสนอราคา / ประเมินราคาฟรี
+          </Link>
+          <a
+            className="mobile-nav__phone mobile-nav__line-link"
+            href="https://line.me/ti/p/DliAyJfUXd"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle aria-hidden="true" /> แอด LINE คุยกับเรา
+          </a>
+          <a className="mobile-nav__phone" href="tel:0991495656">
+            <Phone aria-hidden="true" /> โทร 099-149-5656
+          </a>
+          <a className="mobile-nav__phone" href="tel:0919415656">
+            <Phone aria-hidden="true" /> โทร 091-941-5656
+          </a>
+        </nav>
+      </div>
     </header>
   );
 }

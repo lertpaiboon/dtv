@@ -3775,6 +3775,11 @@ section[id] {
   background: var(--white);
 }
 
+.mobile-nav[hidden],
+.mobile-nav:not(.mobile-nav--open) {
+  display: none;
+}
+
 .mobile-nav nav {
   display: flex;
   flex-direction: column;

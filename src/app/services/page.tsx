@@ -6,6 +6,7 @@ import WorkProcess from '@/components/WorkProcess';
 import Pricing from '@/components/Pricing';
 import ContactForm from '@/components/ContactForm';
 import { buildPublicPageMetadata } from '@/lib/seo/page-metadata';
+import { buildServicesHubJsonLd, serializeJsonLd } from '@/lib/seo/service-schema';
 
 export const metadata: Metadata = buildPublicPageMetadata({
   path: '/services',
@@ -15,8 +16,18 @@ export const metadata: Metadata = buildPublicPageMetadata({
 });
 
 export default function ServicesOverviewPage() {
+  const { breadcrumbJsonLd, collectionPageJsonLd } = buildServicesHubJsonLd();
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(collectionPageJsonLd) }}
+      />
       <section className="page-hero">
         <div className="container">
           <nav className="page-breadcrumb" aria-label="Breadcrumb">
@@ -30,7 +41,7 @@ export default function ServicesOverviewPage() {
             ดูแลตั้งแต่เปิดกิจการ จดทะเบียนบริษัทและ VAT ทำบัญชีรายเดือน ยื่น ภ.พ.30 และ ภ.ง.ด. ปิดงบประจำปีส่งให้ CPA ตรวจสอบ ไปจนถึงระบบเงินเดือนและประกันสังคม เลือกใช้เฉพาะงานที่ต้องการหรือให้เราดูแลครบวงจรได้ในที่เดียว
           </p>
           <div className="page-hero__actions">
-            <Link href="/#contact" className="btn btn-primary">
+            <Link href="#contact" className="btn btn-primary">
               ขอใบเสนอราคา
             </Link>
             <a
@@ -45,7 +56,7 @@ export default function ServicesOverviewPage() {
         </div>
       </section>
 
-      <Services />
+      <Services hideAllLink />
       <WorkProcess />
       <Pricing />
       <ContactForm />

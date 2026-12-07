@@ -101,7 +101,11 @@ const services: ServiceCategory[] = [
   },
 ];
 
-export default function Services() {
+interface ServicesProps {
+  hideAllLink?: boolean;
+}
+
+export default function Services({ hideAllLink = false }: ServicesProps = {}) {
   return (
     <section className="section services" id="services">
       <div className="container">
@@ -115,13 +119,15 @@ export default function Services() {
           <div className="services__heading-copy">
             <p>
               รับงานบัญชีทั้งของบริษัท หจก. ร้านค้า และฟรีแลนซ์ เลือกใช้บริการเดียวหรือให้ดูแลทั้งหมดก็ได้{' '}
-              <Link href="/#pricing" className="services__inline-link">
+              <Link href="/pricing" className="services__inline-link">
                 ดูค่าบริการ
               </Link>
             </p>
-            <Link href="/services" className="services__all-link">
-              ดูบริการทั้งหมด <ArrowRight aria-hidden="true" />
-            </Link>
+            {!hideAllLink && (
+              <Link href="/services" className="services__all-link">
+                ดูบริการทั้งหมด <ArrowRight aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </div>
 
