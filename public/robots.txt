@@ -7,6 +7,7 @@ User-Agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -21,6 +22,7 @@ User-Agent: ChatGPT-User
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -35,6 +37,7 @@ User-Agent: GPTBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -49,6 +52,7 @@ User-Agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -63,6 +67,7 @@ User-Agent: Google-Extended
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -77,6 +82,7 @@ User-Agent: ClaudeBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -91,6 +97,7 @@ User-Agent: anthropic-ai
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/
@@ -105,6 +112,7 @@ User-Agent: Applebot-Extended
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /feed.xml
 Allow: /knowledge/
 Allow: /services/
 Allow: /authors/

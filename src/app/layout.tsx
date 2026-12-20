@@ -159,6 +159,12 @@ export default function RootLayout({
     <html lang="th" className={`${promptThai.variable} ${promptLatin.variable} ${outfit.variable}`} suppressHydrationWarning>
       <GoogleTagManagerGate gtmId={gtmId} />
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="ดีถาวรการบัญชี — คลังความรู้บัญชีและภาษี"
+          href={toAbsoluteUrl('/feed.xml')}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

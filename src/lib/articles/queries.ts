@@ -284,6 +284,86 @@ export async function getIndexableArticleSummaries(): Promise<IndexableArticleSu
   }));
 }
 
+export interface RssFeedArticleItem {
+  title: string;
+  slug: string;
+  summary: string;
+  quickAnswer?: string;
+  category: string;
+  coverImage?: string;
+  publishedAt: string;
+  contentUpdatedAt?: string;
+  authorName: string;
+}
+
+/**
+ * Fetch strictly indexable published articles for the RSS 2.0 feed (`/feed.xml`).
+ */
+export async function getRssFeedArticles(limit = 50): Promise<RssFeedArticleItem[]> {
+  if (!process.env.DATABASE_URL) return [];
+
+  try {
+    const now = new Date();
+    const siteUrl = getSiteUrl();
+
+    const rawArticles = await prisma.article.findMany({
+      where: {
+        status: 'PUBLISHED',
+        publishedAt: { lte: now },
+        isNoIndex: false,
+      },
+      select: {
+        title: true,
+        slug: true,
+        summary: true,
+        quickAnswer: true,
+        category: true,
+        coverImage: true,
+        publishedAt: true,
+        contentUpdatedAt: true,
+        createdAt: true,
+        canonicalUrl: true,
+        author: {
+          select: {
+            name: true,
+          },
+        },
+      },
+      orderBy: { publishedAt: 'desc' },
+      take: limit,
+    });
+
+    const filtered = rawArticles.filter((art) => {
+      if (!art.canonicalUrl) return true;
+      try {
+        const canonicalHost = new URL(art.canonicalUrl).host.toLowerCase();
+        const siteHost = new URL(siteUrl).host.toLowerCase();
+        return (
+          canonicalHost === siteHost ||
+          canonicalHost === siteHost.replace(/^www\./, '') ||
+          canonicalHost === `www.${siteHost}`
+        );
+      } catch {
+        return false;
+      }
+    });
+
+    return filtered.map((art) => ({
+      title: art.title,
+      slug: art.slug,
+      summary: art.summary,
+      quickAnswer: art.quickAnswer || undefined,
+      category: art.category,
+      coverImage: art.coverImage || undefined,
+      publishedAt: art.publishedAt ? art.publishedAt.toISOString() : art.createdAt.toISOString(),
+      contentUpdatedAt: art.contentUpdatedAt ? art.contentUpdatedAt.toISOString() : undefined,
+      authorName: art.author?.name || 'บริษัท ดีถาวรการบัญชี จำกัด',
+    }));
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Lightweight lookup for dynamic OpenGraph image generation (no LongText, FAQs, or citations).
  */
