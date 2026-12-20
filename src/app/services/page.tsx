@@ -4,13 +4,12 @@ import {
   ArrowRight,
   Building2,
   Calculator,
-  CheckCircle2,
+  Check,
   ChevronRight,
-  Compass,
   FileCheck2,
-  Layers,
   MessageCircle,
-  Scale,
+  ShieldCheck,
+  TrendingUp,
   UsersRound,
 } from 'lucide-react';
 import FAQ, { type FaqItem } from '@/components/FAQ';
@@ -26,273 +25,186 @@ export const metadata: Metadata = buildPublicPageMetadata({
 });
 
 interface StageGuideItem {
-  badge: string;
   title: string;
   description: string;
-  recommended: Array<{ label: string; href: string }>;
+  icon: typeof Building2;
+  links: Array<{ label: string; href: string }>;
 }
 
-interface CatalogSubService {
-  title: string;
-  href: string;
-  note: string;
-}
-
-interface CatalogPillar {
+interface PillarCardItem {
   id: string;
   tag: string;
-  title: string;
-  href: string;
-  priceLabel: string;
-  summary: string;
-  deliverableHighlights: string[];
   icon: typeof Calculator;
-  subServices: CatalogSubService[];
+  title: string;
+  description: string;
+  price: string;
+  tone: 'feature' | 'light' | 'soft';
+  href: string;
+  twoColumnSubLinks?: boolean;
+  subLinks?: Array<{ label: string; href: string }>;
+  points?: string[];
 }
 
-interface MatrixRow {
+interface ScopeMatrixRow {
   pillar: string;
   pillarHref: string;
-  audience: string;
-  scope: string;
-  startingFee: string;
+  summary: string;
+  fee: string;
 }
-
-const HERO_CHIPS = [
-  '4 หมวดบริการหลัก',
-  '16 บริการย่อยเฉพาะทาง',
-  'คืนใบเสร็จภาษีตัวจริงทุกเดือน',
-  'ตรวจสอบงบประจำปีโดย CPA',
-];
 
 const STAGE_GUIDES: StageGuideItem[] = [
   {
-    badge: 'ระยะเริ่มต้น',
-    title: 'เพิ่งเริ่มต้น / กำลังจดตั้งบริษัท',
+    title: 'กำลังเปิดบริษัทใหม่',
     description:
-      'เหมาะสำหรับผู้ประกอบการที่กำลังเปลี่ยนจากบุคคลธรรมดาเป็นนิติบุคคล หรือเปิดกิจการใหม่ ต้องการวางฐานทุนจดทะเบียน เอกสารตั้งบริษัท และระบบบัญชีให้ถูกต้องตั้งแต่วันแรก',
-    recommended: [
+      'วางโครงสร้างทุนจดทะเบียนและผู้ถือหุ้น จดตั้งนิติบุคคลผ่าน DBD Biz Regist และเตรียมระบบบัญชีก่อนเริ่มมีรายได้',
+    icon: Building2,
+    links: [
       { label: 'รับจดทะเบียนบริษัท', href: '/services/company-registration' },
       { label: 'รับทำบัญชีรายเดือน', href: '/services/monthly-accounting' },
       { label: 'รับจดทะเบียน VAT', href: '/services/vat-registration' },
     ],
   },
   {
-    badge: 'ระยะดำเนินงาน',
-    title: 'บริษัทและ หจก. ที่ดำเนินกิจการอยู่แล้ว',
+    title: 'บริษัทและ หจก. ที่เปิดอยู่แล้ว',
     description:
-      'เหมาะสำหรับนิติบุคคลที่มีเอกสารซื้อ–ขายและค่าใช้จ่ายทุกเดือน ต้องการทีมงานช่วยยื่นภาษีให้ตรงรอบ ปิดงบปลายปีส่งกรมพัฒนาธุรกิจการค้า และมีผู้สอบบัญชีรับอนุญาตตรวจรับรองงบ',
-    recommended: [
+      'มีเอกสารซื้อขายและค่าใช้จ่ายทุกเดือน ต้องการทีมงานยื่นภาษีตรงรอบ ปิดงบประจำปี และตรวจรับรองงบโดย CPA',
+    icon: Calculator,
+    links: [
       { label: 'รับทำบัญชีรายเดือน', href: '/services/monthly-accounting' },
       { label: 'บริการยื่นภาษี', href: '/services/tax-filing' },
-      { label: 'จัดทำงบการเงินประจำปี', href: '/services/annual-financial-statements' },
+      { label: 'จัดทำงบประจำปี', href: '/services/annual-financial-statements' },
       { label: 'ตรวจสอบบัญชีโดย CPA', href: '/services/audit' },
     ],
   },
   {
-    badge: 'ระยะเติบโต',
-    title: 'ร้านค้าออนไลน์และฟรีแลนซ์ที่รายได้เติบโต',
+    title: 'ร้านค้าออนไลน์และฟรีแลนซ์',
     description:
-      'เหมาะสำหรับผู้ขายบนแพลตฟอร์มออนไลน์และฟรีแลนซ์ที่ยอดขายใกล้แตะเกณฑ์ 1.8 ล้านบาทต่อปี ต้องการประเมินความคุ้มค่าในการจัดตั้งบริษัท เข้าสู่ระบบภาษีมูลค่าเพิ่ม และวางแผนภาษีอย่างถูกต้อง',
-    recommended: [
-      { label: 'ที่ปรึกษาและวางแผนภาษี', href: '/services/tax-consulting' },
+      'ยอดขายเติบโตใกล้เกณฑ์ 1.8 ล้านบาทต่อปี อยากเทียบความคุ้มค่าระหว่างบุคคลธรรมดากับนิติบุคคลและวางแผนภาษีให้ถูกต้อง',
+    icon: TrendingUp,
+    links: [
+      { label: 'ที่ปรึกษาภาษีธุรกิจ', href: '/services/tax-consulting' },
       { label: 'รับจดทะเบียนบริษัท', href: '/services/company-registration' },
       { label: 'รับจดทะเบียน VAT', href: '/services/vat-registration' },
-      { label: 'รับทำบัญชีรายเดือน', href: '/services/monthly-accounting' },
     ],
   },
   {
-    badge: 'ระยะขยายทีม',
-    title: 'ธุรกิจที่ต้องการย้ายสำนักงานบัญชีหรือขยายทีม',
+    title: 'ย้ายสำนักงานบัญชีหรือขยายทีม',
     description:
-      'เหมาะสำหรับกิจการที่ต้องการเปลี่ยนผู้ดูแลบัญชีระหว่างปี ปรับโครงสร้างกรรมการ/ทุนจดทะเบียน หรือเริ่มจ้างพนักงานประจำเพิ่มและต้องการวางระบบเงินเดือนกับประกันสังคมที่เป็นมาตรฐาน',
-    recommended: [
+      'ต้องการเปลี่ยนผู้ดูแลบัญชีระหว่างปี อัปเดตข้อมูลทะเบียนบริษัท หรือเริ่มวางระบบเงินเดือนและประกันสังคมให้พนักงานประจำ',
+    icon: UsersRound,
+    links: [
       { label: 'ทำบัญชีและภาษีครบวงจร', href: '/services/accounting-tax' },
       { label: 'แก้ไขข้อมูลบริษัท', href: '/services/company-amendment' },
-      { label: 'รับทำเงินเดือน (Payroll)', href: '/services/payroll-outsourcing' },
+      { label: 'รับทำเงินเดือน', href: '/services/payroll-outsourcing' },
       { label: 'วางระบบงานบุคคล', href: '/services/hr-system' },
     ],
   },
 ];
 
-const SERVICE_CATALOG: CatalogPillar[] = [
+const PILLAR_CARDS: PillarCardItem[] = [
   {
-    id: 'catalog-accounting-tax',
-    tag: 'หมวดที่ 1 · Accounting & Tax',
-    title: 'ทำบัญชีและภาษีครบวงจร',
-    href: '/services/accounting-tax',
-    priceLabel: 'เริ่มต้น 1,500 บาท/เดือน',
-    summary:
-      'ดูแลวงจรบัญชีและภาษีตั้งแต่วันที่รับเอกสารรายเดือน กระทบยอดรายการธนาคาร จัดทำแบบแสดงรายการภาษีประจำเดือนและประจำปี ไปจนถึงการวางโครงสร้างภาษีสำหรับผู้บริหารและธุรกิจครอบครัว',
-    deliverableHighlights: [
-      'สมุดรายวัน แยกประเภท งบทดลองตามมาตรฐาน TFRS for NPAEs',
-      'ยื่น ภ.พ.30, ภ.ง.ด.1/3/53/50/51 ครบกำหนดพร้อมคืนใบเสร็จจริง',
-      'ให้คำปรึกษาเรื่องรายจ่ายและเอกสารภาษีตลอดสัญญา',
-    ],
+    id: 'accounting-tax',
+    tag: 'Accounting & Tax',
     icon: Calculator,
-    subServices: [
-      {
-        title: 'รับทำบัญชีรายเดือน',
-        href: '/services/monthly-accounting',
-        note: 'คัดแยกเอกสาร บันทึกบัญชีรายเดือน และยื่นภาษีตามรอบสำหรับ SME และร้านค้าออนไลน์',
-      },
-      {
-        title: 'จัดทำงบการเงินประจำปี',
-        href: '/services/annual-financial-statements',
-        note: 'ปิดบัญชีสิ้นปี จัดทำงบฐานะการเงิน งบกำไรขาดทุน และนำส่ง DBD e-Filing คู่ ภ.ง.ด.50',
-      },
-      {
-        title: 'บริการยื่นภาษี',
-        href: '/services/tax-filing',
-        note: 'คำนวณและยื่นแบบภาษีมูลค่าเพิ่ม หัก ณ ที่จ่าย และภาษีเงินได้ พร้อมใบเสร็จสรรพากรตัวจริง',
-      },
-      {
-        title: 'ที่ปรึกษาภาษี / วางแผนภาษี',
-        href: '/services/tax-consulting',
-        note: 'ตรวจเช็กความเสี่ยงภาษีย้อนหลัง วางแผนรายจ่ายและสิทธิประโยชน์ทางภาษีตามกฎหมาย',
-      },
-      {
-        title: 'วางแผนมรดกและส่งต่อความมั่งคั่ง',
-        href: '/services/wealth-transfer',
-        note: 'ออกแบบโครงสร้างส่งต่อทรัพย์สินและธุรกิจครอบครัวให้ทายาทอย่างราบรื่นและประหยัดภาษี',
-      },
+    title: 'งานบัญชีและภาษีครบวงจร',
+    description:
+      'ดูแลเอกสารรายรับ–รายจ่าย กระทบยอดธนาคาร ยื่นแบบภาษีทุกประเภทให้ตรงรอบ ปิดงบส่ง DBD พร้อมวางโครงสร้างภาษีระยะยาวให้กิจการและผู้บริหาร',
+    price: 'เริ่มต้น 1,500 บาท/เดือน',
+    tone: 'feature',
+    href: '/services/accounting-tax',
+    twoColumnSubLinks: true,
+    subLinks: [
+      { label: 'รับทำบัญชีรายเดือน', href: '/services/monthly-accounting' },
+      { label: 'จัดทำงบการเงินประจำปี', href: '/services/annual-financial-statements' },
+      { label: 'บริการยื่นภาษี', href: '/services/tax-filing' },
+      { label: 'ที่ปรึกษาและวางแผนภาษี', href: '/services/tax-consulting' },
+      { label: 'วางแผนมรดกและส่งต่อทรัพย์สิน', href: '/services/wealth-transfer' },
     ],
   },
   {
-    id: 'catalog-audit',
-    tag: 'หมวดที่ 2 · Audit & Financial Reporting',
-    title: 'ตรวจสอบบัญชีและรับรองงบการเงินโดย CPA',
-    href: '/services/audit',
-    priceLabel: 'ประเมินตามขนาดกิจการ',
-    summary:
-      'บริการตรวจรับรองงบการเงินประจำปีโดยผู้สอบบัญชีรับอนุญาต (CPA) ภายใต้มาตรฐานการสอบบัญชี (TSA) รองรับทั้งบริษัทจำกัดและห้างหุ้นส่วนนิติบุคคลที่ต้องการความน่าเชื่อถือสูงสำหรับยื่น DBD ธนาคาร และนักลงทุน',
-    deliverableHighlights: [
-      'รายงานผู้สอบบัญชีรับอนุญาต (CPA) สำหรับยื่น DBD และสรรพากร',
-      'สอบทานระบบควบคุมภายในและชี้จุดเสี่ยงทางบัญชีที่ควรปรับปรุง',
-      'ประสานงานกับผู้ทำบัญชีโดยตรงเพื่อลดเวลาแก้ไขเอกสารปลายปี',
-    ],
+    id: 'audit',
+    tag: 'Audit & Assurance',
     icon: FileCheck2,
-    subServices: [],
+    title: 'รับตรวจสอบบัญชีโดย CPA',
+    description:
+      'ออกรายงานผู้สอบบัญชีรับอนุญาต (CPA) ภายใต้มาตรฐานการสอบบัญชี TSA พร้อมสอบทานจุดเสี่ยงเพื่อให้งบการเงินน่าเชื่อถือสำหรับยื่น DBD ธนาคาร และนักลงทุน',
+    points: [
+      'รับตรวจรับรองงบทั้งบริษัทจำกัดและห้างหุ้นส่วนนิติบุคคล',
+      'ทบทวนระบบควบคุมภายในและชี้ข้อสังเกตสำคัญทางบัญชี',
+      'ประสานงานผู้ทำบัญชีโดยตรงเพื่อลดงานแก้ไขปลายปี',
+    ],
+    price: 'ประเมินตามขนาดกิจการ',
+    tone: 'light',
+    href: '/services/audit',
   },
   {
-    id: 'catalog-registration',
-    tag: 'หมวดที่ 3 · Business Registration',
-    title: 'จดทะเบียนธุรกิจและนิติบุคคล',
-    href: '/services/business-registration',
-    priceLabel: 'เริ่มต้น 1,500 บาท (ไม่รวมค่าธรรมเนียมราชการ)',
-    summary:
-      'ดำเนินงานด้านทะเบียนธุรกิจกับกรมพัฒนาธุรกิจการค้า (DBD) และกรมสรรพากร ตั้งแต่การจองชื่อตั้งบริษัทใหม่ผ่าน DBD Biz Regist การเข้าสู่ระบบ VAT การจดแก้ไขเปลี่ยนแปลงข้อมูล ไปจนถึงการคุ้มครองเครื่องหมายการค้า',
-    deliverableHighlights: [
-      'ร่างคำขอและรายงานการประชุมถูกต้องตามประมวลกฎหมายแพ่งและพาณิชย์',
-      'ตรวจทานหนังสือรับรองบริษัท บอจ.5 และ ภ.พ.20 ก่อนส่งมอบ',
-      'แนะนำหน้าที่บัญชี–ภาษีที่ต้องเริ่มทันทีหลังจดทะเบียนเสร็จ',
-    ],
+    id: 'business-registration',
+    tag: 'Business Registration',
     icon: Building2,
-    subServices: [
-      {
-        title: 'รับจดทะเบียนบริษัทและ หจก.',
-        href: '/services/company-registration',
-        note: 'จองชื่อ วางโครงสร้างทุนและผู้ถือหุ้น ยื่นผ่านระบบ DBD Biz Regist จนได้หนังสือรับรอง',
-      },
-      {
-        title: 'รับจดทะเบียนภาษีมูลค่าเพิ่ม (VAT)',
-        href: '/services/vat-registration',
-        note: 'เตรียมคำขอ ภ.พ.01 ตรวจความพร้อมสถานที่ตั้ง และแนะนำการออกใบกำกับภาษีที่ถูกต้อง',
-      },
-      {
-        title: 'แก้ไขเปลี่ยนแปลงข้อมูลบริษัท',
-        href: '/services/company-amendment',
-        note: 'เปลี่ยนกรรมการ ย้ายที่ตั้ง เพิ่ม–ลดทุน เปลี่ยนชื่อหรือวัตถุประสงค์ พร้อมแจ้ง ภ.พ.09',
-      },
-      {
-        title: 'จดทะเบียนเครื่องหมายการค้า',
-        href: '/services/trademark-registration',
-        note: 'ตรวจค้นความเหมือนคล้าย จัดหมวดหมู่สินค้า/บริการ และยื่นคำขอกับกรมทรัพย์สินทางปัญญา',
-      },
+    title: 'งานทะเบียนธุรกิจและนิติบุคคล',
+    description:
+      'ยื่นจดจัดตั้งผ่านระบบ DBD Biz Regist เข้าสู่ระบบภาษีมูลค่าเพิ่ม แก้ไขรายการทะเบียนสำคัญ และยื่นคุ้มครองเครื่องหมายการค้าครบทุกขั้นตอน',
+    price: 'เริ่มต้น 1,500 บาท',
+    tone: 'light',
+    href: '/services/business-registration',
+    subLinks: [
+      { label: 'รับจดทะเบียนบริษัทและ หจก.', href: '/services/company-registration' },
+      { label: 'รับจดทะเบียน VAT', href: '/services/vat-registration' },
+      { label: 'แก้ไขเปลี่ยนแปลงข้อมูลบริษัท', href: '/services/company-amendment' },
+      { label: 'จดทะเบียนเครื่องหมายการค้า', href: '/services/trademark-registration' },
     ],
   },
   {
-    id: 'catalog-hr-payroll',
-    tag: 'หมวดที่ 4 · HR & Payroll',
-    title: 'งานบุคคล เงินเดือน และสวัสดิการองค์กร',
-    href: '/services/hr-payroll',
-    priceLabel: 'ประเมินตามจำนวนพนักงาน',
-    summary:
-      'ช่วยแบ่งเบาภาระงานหลังบ้านด้านทรัพยากรบุคคลสำหรับองค์กรที่มีพนักงานประจำหรือทีมงานต่างชาติ ตั้งแต่คำนวณเงินเดือน ภาษีหัก ณ ที่จ่าย ประกันสังคม ไปจนถึงการวางระบบ HR และแผนสวัสดิการเพื่อรักษาบุคลากรสำคัญ',
-    deliverableHighlights: [
-      'สรุปเงินเดือน สลิปเงินเดือน และไฟล์นำส่งธนาคารตรงรอบทุกเดือน',
-      'ดูแลแบบ ภ.ง.ด.1 ประกันสังคม (สปส.1-10) และ 50 ทวิ ประจำปี',
-      'ออกแบบสวัสดิการพนักงานและสิทธิประโยชน์ทางภาษีให้องค์กร',
-    ],
+    id: 'hr-payroll',
+    tag: 'HR & Payroll',
     icon: UsersRound,
-    subServices: [
-      {
-        title: 'รับทำเงินเดือนและประกันสังคม',
-        href: '/services/payroll-outsourcing',
-        note: 'คำนวณเงินเดือน OT ขาด–ลา–มาสาย หัก ณ ที่จ่าย ภ.ง.ด.1 และนำส่งประกันสังคมรายเดือน',
-      },
-      {
-        title: 'วางระบบงานบุคคล (HR System)',
-        href: '/services/hr-system',
-        note: 'จัดทำข้อบังคับการทำงาน สัญญาจ้าง โครงสร้างเงินเดือน และนโยบายสวัสดิการให้สอดคล้องกฎหมาย',
-      },
-      {
-        title: 'Visa & Work Permit',
-        href: '/services/visa-work-permit',
-        note: 'ดำเนินเอกสารขอและต่ออายุวีซ่า Non-B และใบอนุญาตทำงานสำหรับผู้บริหารและพนักงานต่างชาติ',
-      },
-      {
-        title: 'สรรหาบุคลากร (Recruitment)',
-        href: '/services/recruitment',
-        note: 'คัดกรองและจัดหาผู้สมัครที่ตรงกับคุณสมบัติของตำแหน่งงานสายบัญชี การเงิน และสำนักงาน',
-      },
-      {
-        title: 'กองทุนสำรองเลี้ยงชีพ (PVD)',
-        href: '/services/provident-fund',
-        note: 'ให้คำปรึกษาการเข้าร่วมและบริหารสวัสดิการกองทุนสำรองเลี้ยงชีพเพื่อสร้างแรงจูงใจพนักงาน',
-      },
-      {
-        title: 'ประกันกลุ่มพนักงาน',
-        href: '/services/group-insurance',
-        note: 'เปรียบเทียบแผนประกันสุขภาพและอุบัติเหตุกลุ่มให้เหมาะกับงบประมาณและโครงสร้างอายุทีมงาน',
-      },
-      {
-        title: 'ประกัน Keyman องค์กร',
-        href: '/services/keyman-insurance',
-        note: 'วางแผนคุ้มครองผู้บริหารหลักของกิจการควบคู่กับการบริหารสิทธิประโยชน์ทางภาษีนิติบุคคล',
-      },
+    title: 'งานเงินเดือนและทรัพยากรบุคคล',
+    description:
+      'คำนวณเงินเดือน สลิป ภ.ง.ด.1 และประกันสังคมตรงกำหนดทุกเดือน ควบคู่การวางระบบ HR เอกสารชาวต่างชาติ การสรรหา และสวัสดิการพนักงานเพื่อรักษากำลังคนสำคัญ',
+    price: 'ประเมินตามจำนวนพนักงาน',
+    tone: 'soft',
+    href: '/services/hr-payroll',
+    twoColumnSubLinks: true,
+    subLinks: [
+      { label: 'รับทำเงินเดือนและประกันสังคม', href: '/services/payroll-outsourcing' },
+      { label: 'วางระบบงานบุคคล (HR System)', href: '/services/hr-system' },
+      { label: 'Visa & Work Permit', href: '/services/visa-work-permit' },
+      { label: 'สรรหาบุคลากร', href: '/services/recruitment' },
+      { label: 'กองทุนสำรองเลี้ยงชีพ (PVD)', href: '/services/provident-fund' },
+      { label: 'ประกันกลุ่มพนักงาน', href: '/services/group-insurance' },
+      { label: 'ประกัน Keyman องค์กร', href: '/services/keyman-insurance' },
     ],
   },
 ];
 
-const MATRIX_ROWS: MatrixRow[] = [
+const SCOPE_MATRIX_ROWS: ScopeMatrixRow[] = [
   {
     pillar: 'ทำบัญชีและภาษี',
     pillarHref: '/services/accounting-tax',
-    audience: 'บริษัทจำกัด หจก. SME ร้านค้าออนไลน์ และฟรีแลนซ์',
-    scope: 'ลงบัญชีรายเดือน ยื่น ภ.พ.30 / ภ.ง.ด. ปิดงบปี วางแผนภาษี คืนใบเสร็จสรรพากรตัวจริง',
-    startingFee: 'เริ่มต้น 1,500 บาท/เดือน',
+    summary:
+      'สำหรับบริษัท หจก. SME ร้านค้าออนไลน์ และฟรีแลนซ์ — ลงบัญชีตามมาตรฐาน TFRS for NPAEs ยื่น ภ.พ.30 และ ภ.ง.ด. ปิดงบปี พร้อมคืนใบเสร็จสรรพากรตัวจริงทุกเดือน',
+    fee: 'เริ่มต้น 1,500 บาท/เดือน',
   },
   {
     pillar: 'ตรวจสอบบัญชีโดย CPA',
     pillarHref: '/services/audit',
-    audience: 'บริษัทจำกัดและห้างหุ้นส่วนนิติบุคคลที่ต้องปิดงบประจำปี',
-    scope: 'ตรวจรับรองงบการเงินตามมาตรฐาน TSA ออกรายงานผู้สอบบัญชี CPA และประเมินระบบควบคุมภายใน',
-    startingFee: 'ประเมินตามขนาดกิจการ',
+    summary:
+      'สำหรับนิติบุคคลที่ต้องปิดและนำส่งงบการเงินประจำปี — ตรวจรับรองตามมาตรฐาน TSA ออกรายงานผู้สอบบัญชี CPA และประเมินระบบควบคุมภายใน',
+    fee: 'ประเมินตามขนาดกิจการ',
   },
   {
     pillar: 'จดทะเบียนธุรกิจ',
     pillarHref: '/services/business-registration',
-    audience: 'ผู้ก่อตั้งกิจการใหม่ หรือบริษัทที่ต้องการปรับข้อมูลทางทะเบียน',
-    scope: 'จดตั้งบริษัท/หจก. ผ่าน DBD Biz Regist จด VAT แก้ไขข้อมูลบริษัท และเครื่องหมายการค้า',
-    startingFee: 'เริ่มต้น 1,500 บาท*',
+    summary:
+      'สำหรับผู้ก่อตั้งกิจการใหม่หรือปรับโครงสร้างนิติบุคคล — จดตั้งบริษัท/หจก. ผ่าน DBD Biz Regist จด VAT แก้ไขข้อมูลบริษัท และเครื่องหมายการค้า',
+    fee: 'เริ่มต้น 1,500 บาท*',
   },
   {
     pillar: 'งานบุคคลและเงินเดือน',
     pillarHref: '/services/hr-payroll',
-    audience: 'องค์กรที่มีพนักงานประจำ พนักงานต่างชาติ หรือเริ่มวางระบบ HR',
-    scope: 'Payroll ประกันสังคม วางระบบ HR สรรหาบุคลากร Visa/Work Permit PVD ประกันกลุ่ม และ Keyman',
-    startingFee: 'ประเมินตามจำนวนพนักงาน',
+    summary:
+      'สำหรับองค์กรที่มีพนักงานประจำหรือทีมงานต่างชาติ — Payroll ประกันสังคม วางระบบ HR สรรหา Visa/Work Permit กองทุนสำรองเลี้ยงชีพ ประกันกลุ่ม และ Keyman',
+    fee: 'ประเมินตามจำนวนพนักงาน',
   },
 ];
 
@@ -350,7 +262,7 @@ export default function ServicesOverviewPage() {
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }}
       />
 
-      {/* 1. Hero Section */}
+      {/* 1. Native Silo Hero */}
       <section className="page-hero">
         <div className="container">
           <nav className="page-breadcrumb" aria-label="Breadcrumb">
@@ -358,132 +270,81 @@ export default function ServicesOverviewPage() {
             <ChevronRight size={14} aria-hidden="true" />
             <span aria-current="page">บริการทั้งหมด</span>
           </nav>
-          <p className="page-hero__kicker">สารบัญบริการครบวงจร · บริษัท ดีถาวรการบัญชี จำกัด</p>
-          <h1>บริการของดีถาวรการบัญชี</h1>
-          <p className="page-hero__lead">
-            รวมขอบเขตงานทั้ง 4 หมวดหลักและ 16 บริการย่อยเฉพาะทาง ให้คุณเลือกเทียบได้ชัดเจนตั้งแต่การตั้งนิติบุคคล ระบบบัญชีและภาษีรายเดือน การตรวจสอบงบประจำปีโดย CPA ไปจนถึงงานเงินเดือนและทรัพยากรบุคคล พร้อมแจ้งราคาก่อนเริ่มงานทุกเคส
-          </p>
 
-          <ul className="services-hub-chips" aria-label="สรุปจุดเด่นบริการ">
-            {HERO_CHIPS.map((chip) => (
-              <li key={chip}>
-                <CheckCircle2 size={16} aria-hidden="true" />
-                <span>{chip}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="silo-hero__grid">
+            <div className="silo-hero__copy">
+              <p className="page-hero__kicker">บริการครบวงจรสำหรับธุรกิจและฟรีแลนซ์</p>
+              <h1>บริการของดีถาวรการบัญชี</h1>
+              <p className="page-hero__lead">
+                รวมงานหลักทั้ง 4 หมวดและ 16 บริการย่อยเฉพาะทาง ตั้งแต่จดจัดตั้งนิติบุคคล ทำบัญชีและยื่นภาษีรายเดือน ตรวจสอบงบประจำปีโดยผู้สอบบัญชีรับอนุญาต (CPA) ไปจนถึงระบบเงินเดือนและงานบุคคล เลือกใช้เฉพาะงานที่จำเป็นหรือให้ทีมเดียวดูแลต่อเนื่องได้
+              </p>
 
-          <div className="page-hero__actions">
-            <Link href="#contact" className="btn btn-primary">
-              ขอใบเสนอราคา <ArrowRight size={16} aria-hidden="true" />
-            </Link>
-            <a
-              href="https://line.me/ti/p/DliAyJfUXd"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-light"
-            >
-              <MessageCircle size={16} aria-hidden="true" /> แอด LINE ปรึกษาก่อน
-            </a>
+              <div className="page-hero__actions">
+                <Link href="#contact" className="btn btn-primary btn-large">
+                  ขอใบเสนอราคา <ArrowRight aria-hidden="true" />
+                </Link>
+                <a
+                  href="https://line.me/ti/p/DliAyJfUXd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-light btn-large"
+                >
+                  <MessageCircle aria-hidden="true" /> แอด LINE ปรึกษาก่อน
+                </a>
+              </div>
+            </div>
+
+            <div className="silo-hero__card">
+              <span className="silo-hero__card-label">อัตราค่าบริการเริ่มต้น</span>
+              <div className="silo-hero__price">
+                <strong>1,500</strong>
+                <span>บาท / เดือน</span>
+              </div>
+              <p className="silo-hero__card-note">
+                เลือกใช้เฉพาะงานที่จำเป็นหรือให้ดูแลครบทั้ง 4 หมวด ประเมินจากปริมาณเอกสารจริงและแจ้งเป็นตัวเลขก่อนเริ่มงานทุกครั้ง
+              </p>
+              <div className="silo-hero__trust">
+                <ShieldCheck size={18} aria-hidden="true" />
+                <span>คืนใบเสร็จตัวจริงจากกรมสรรพากรทุกเดือน</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Stage-based Service Selector Guide */}
-      <section className="section services-hub-stages" id="stage-guide">
+      {/* 2. Hairline Stage Guide (.ma-for native pattern) */}
+      <section className="section ma-for" id="stage-guide">
         <div className="container">
-          <div className="services-hub-heading">
-            <p className="section-kicker">
-              <Compass size={16} aria-hidden="true" /> คู่มือเลือกบริการ
-            </p>
-            <h2>เลือกบริการให้ตรงกับระยะของธุรกิจคุณ</h2>
-            <p>
-              หากไม่แน่ใจว่าควรเริ่มจากหมวดไหน สามารถดูรายการบริการที่แนะนำตามสถานการณ์ของกิจการด้านล่าง แล้วคลิกเข้าไปดูรายละเอียดและเอกสารที่ต้องใช้ในแต่ละหน้าได้ทันที
-            </p>
-          </div>
-
-          <div className="services-hub-stages__grid">
-            {STAGE_GUIDES.map((stage) => (
-              <article className="services-hub-stage-card" key={stage.title}>
-                <span className="services-hub-stage-card__badge">{stage.badge}</span>
-                <h3>{stage.title}</h3>
-                <p>{stage.description}</p>
-                <ul className="services-hub-stage-card__links">
-                  {stage.recommended.map((item) => (
-                    <li key={`${stage.title}-${item.href}`}>
-                      <Link href={item.href}>
-                        <span>{item.label}</span>
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Full Catalog: 4 Pillars + 16 Sub-Services */}
-      <section className="section services-hub-catalog" id="catalog">
-        <div className="container">
-          <div className="services-hub-heading">
-            <p className="section-kicker">
-              <Layers size={16} aria-hidden="true" /> สารบัญบริการทั้งหมด
-            </p>
-            <h2>ครอบคลุมทั้ง 4 หมวดหลัก และ 16 บริการย่อย</h2>
-            <p>
-              เลือกอ่านรายละเอียด ขอบเขตงาน ขั้นตอนดำเนินการ และคำถามเฉพาะทางแยกตามแต่ละบริการ เพื่อให้คุณเปรียบเทียบและวางแผนงบประมาณได้อย่างแม่นยำ
+          <div className="section-heading section-heading--split">
+            <div>
+              <p className="section-kicker">เริ่มจากตรงไหนดี</p>
+              <h2>เลือกบริการให้ตรงกับระยะของธุรกิจ</h2>
+            </div>
+            <p className="silo-subservices__lead">
+              แต่ละช่วงวัยของกิจการมีหน้าที่ทางบัญชีและภาษีต่างกัน ดูรายการบริการที่แนะนำตามสถานการณ์ปัจจุบันแล้วกดเข้าอ่านรายละเอียดได้ทันที
             </p>
           </div>
 
-          <div className="services-hub-catalog__stack">
-            {SERVICE_CATALOG.map((pillar) => {
-              const Icon = pillar.icon;
+          <div className="ma-for__grid">
+            {STAGE_GUIDES.map((stage) => {
+              const Icon = stage.icon;
               return (
-                <article className="services-hub-pillar" id={pillar.id} key={pillar.id}>
-                  <div className="services-hub-pillar__head">
-                    <div className="services-hub-pillar__title-wrap">
-                      <span className="services-hub-pillar__icon" aria-hidden="true">
-                        <Icon size={22} />
-                      </span>
-                      <div>
-                        <span className="services-hub-pillar__tag">{pillar.tag}</span>
-                        <h3>{pillar.title}</h3>
-                      </div>
-                    </div>
-                    <div className="services-hub-pillar__aside">
-                      <span className="services-hub-pillar__price">{pillar.priceLabel}</span>
-                      <Link href={pillar.href} className="btn btn-secondary">
-                        ดูรายละเอียดหมวดนี้ <ArrowRight size={15} aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  <p className="services-hub-pillar__summary">{pillar.summary}</p>
-
-                  <ul className="services-hub-pillar__highlights">
-                    {pillar.deliverableHighlights.map((point) => (
-                      <li key={point}>
-                        <CheckCircle2 size={15} aria-hidden="true" />
-                        <span>{point}</span>
+                <article className="ma-for__item" key={stage.title}>
+                  <span className="ma-for__icon" aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
+                  <h3>{stage.title}</h3>
+                  <p>{stage.description}</p>
+                  <ul className="svc-hub-links">
+                    {stage.links.map((item) => (
+                      <li key={`${stage.title}-${item.href}`}>
+                        <Link href={item.href}>
+                          <span>{item.label}</span>
+                          <ArrowRight size={14} aria-hidden="true" />
+                        </Link>
                       </li>
                     ))}
                   </ul>
-
-                  {pillar.subServices.length > 0 && (
-                    <div className="services-hub-subgrid">
-                      {pillar.subServices.map((sub) => (
-                        <Link href={sub.href} className="services-hub-subitem" key={sub.href}>
-                          <div className="services-hub-subitem__top">
-                            <strong>{sub.title}</strong>
-                            <ArrowRight size={15} aria-hidden="true" />
-                          </div>
-                          <span>{sub.note}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </article>
               );
             })}
@@ -491,48 +352,119 @@ export default function ServicesOverviewPage() {
         </div>
       </section>
 
-      {/* 4. Scope & Fee Comparison Matrix */}
-      <section className="section services-hub-matrix" id="service-matrix">
+      {/* 3. Native 7+5 / 5+7 Bento Service Showcase (.services__grid) */}
+      <section className="section services" id="catalog">
         <div className="container">
-          <div className="services-hub-heading">
-            <p className="section-kicker">
-              <Scale size={16} aria-hidden="true" /> ตารางเปรียบเทียบขอบเขตงาน
-            </p>
-            <h2>เปรียบเทียบ 4 หมวดบริการและกรอบค่าบริการเริ่มต้น</h2>
-            <p>
-              อัตราจริงจะประเมินจากปริมาณเอกสาร โครงสร้างรายการ หรือจำนวนพนักงานของแต่ละกิจการ โดยแจ้งเป็นตัวเลขชัดเจนในใบเสนอราคาก่อนเริ่มงานเสมอ
+          <div className="section-heading section-heading--split">
+            <div>
+              <p className="section-kicker">4 หมวดหลัก · 16 บริการย่อย</p>
+              <h2>ขอบเขตบริการทั้งหมดของดีถาวร</h2>
+            </div>
+            <div className="services__heading-copy">
+              <p>
+                คลิกเลือกแต่ละหมวดหรือบริการย่อยเพื่อตรวจดูขอบเขตงาน เอกสารที่ต้องเตรียม และคำถามเฉพาะทางก่อนตัดสินใจ{' '}
+                <Link href="/pricing" className="services__inline-link">
+                  ดูรายละเอียดอัตราค่าบริการ
+                </Link>
+              </p>
+            </div>
+          </div>
+
+          <div className="services__grid">
+            {PILLAR_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <article className={`service-card service-card--${card.tone}`} key={card.id}>
+                  <div className="service-card__top">
+                    <span className="service-card__icon">
+                      <Icon aria-hidden="true" />
+                    </span>
+                    <div className="service-card__meta">
+                      <span className="service-card__tag">{card.tag}</span>
+                      <span className="service-card__price">{card.price}</span>
+                    </div>
+                  </div>
+
+                  <h3>{card.title}</h3>
+                  <p className="service-card__description">{card.description}</p>
+
+                  {card.subLinks && card.subLinks.length > 0 && (
+                    <ul
+                      className={`service-card__sublinks${
+                        card.twoColumnSubLinks ? ' service-card__sublinks--cols' : ''
+                      }`}
+                      aria-label={`บริการย่อยในหมวด${card.title}`}
+                    >
+                      {card.subLinks.map((sub) => (
+                        <li key={sub.href}>
+                          <Link href={sub.href} className="service-card__sublink">
+                            <span>{sub.label}</span>
+                            <ArrowRight aria-hidden="true" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {card.points && card.points.length > 0 && (
+                    <ul className="service-card__points">
+                      {card.points.map((point) => (
+                        <li key={point}>
+                          <Check aria-hidden="true" />
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <Link href={card.href} className="service-card__cta">
+                    ดูรายละเอียดหมวดนี้ <ArrowRight aria-hidden="true" />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Deep Navy Hairline Scope & Fee Overview (.ma-why native pattern) */}
+      <section className="section ma-why svc-hub-why" id="service-matrix">
+        <div className="container">
+          <div className="section-heading section-heading--split">
+            <div>
+              <p className="section-kicker">ภาพรวมและงบประมาณ</p>
+              <h2>เปรียบเทียบขอบเขตงานทั้ง 4 หมวด</h2>
+            </div>
+            <p className="ma-why__lead">
+              ค่าบริการจริงประเมินจากปริมาณเอกสาร โครงสร้างรายการ หรือจำนวนพนักงานของแต่ละกิจการ โดยแจ้งเป็นตัวเลขในใบเสนอราคาก่อนเริ่มงานเสมอ
             </p>
           </div>
 
-          <div className="services-hub-table-wrap">
-            <table className="services-hub-table">
-              <thead>
-                <tr>
-                  <th scope="col">หมวดบริการ</th>
-                  <th scope="col">เหมาะกับกิจการแบบไหน</th>
-                  <th scope="col">ขอบเขตและเอกสารที่ได้รับ</th>
-                  <th scope="col">กรอบค่าบริการเริ่มต้น</th>
-                </tr>
-              </thead>
-              <tbody>
-                {MATRIX_ROWS.map((row) => (
-                  <tr key={row.pillarHref}>
-                    <th scope="row">
-                      <Link href={row.pillarHref}>{row.pillar}</Link>
-                    </th>
-                    <td>{row.audience}</td>
-                    <td>{row.scope}</td>
-                    <td className="services-hub-table__fee">{row.startingFee}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div className="svc-hub-matrix">
+            <div className="svc-hub-matrix__head">
+              <span>หมวดบริการ</span>
+              <span>เหมาะกับใครและสิ่งที่ได้รับ</span>
+              <span>กรอบค่าบริการ</span>
+            </div>
+
+            {SCOPE_MATRIX_ROWS.map((row) => (
+              <div className="svc-hub-matrix__row" key={row.pillarHref}>
+                <div className="svc-hub-matrix__pillar">
+                  <Link href={row.pillarHref}>
+                    <span>{row.pillar}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+                <p className="svc-hub-matrix__scope">{row.summary}</p>
+                <div className="svc-hub-matrix__fee">{row.fee}</div>
+              </div>
+            ))}
           </div>
 
-          <div className="services-hub-pricing-cta">
-            <p>* ค่าบริการจดทะเบียนธุรกิจไม่รวมค่าธรรมเนียมราชการตามทุนจดทะเบียน</p>
-            <Link href="/pricing" className="btn btn-primary">
-              ดูรายละเอียดค่าบริการและแพ็กเกจทั้งหมด <ArrowRight size={16} aria-hidden="true" />
+          <div className="svc-hub-matrix__foot">
+            <p>* งานจดทะเบียนธุรกิจไม่รวมค่าธรรมเนียมราชการตามทุนจดทะเบียน</p>
+            <Link href="/pricing" className="btn btn-light">
+              ดูรายละเอียดค่าบริการทั้งหมด <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
         </div>
