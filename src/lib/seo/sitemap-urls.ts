@@ -25,6 +25,22 @@ export async function buildCanonicalSitemapEntries(): Promise<MetadataRoute.Site
   // Fixed lastModified for static/service pages. Update manually ONLY when those pages materially change,
   // so editing a knowledge article does not mutate lastmod across 30+ unrelated URLs.
   const SITE_STATIC_LASTMOD = new Date('2026-11-26T00:00:00.000Z');
+  const SERVICES_LASTMOD = new Date('2026-12-24T00:00:00.000Z');
+
+  // Temporarily prioritize the 8 bespoke deep-dive sub-services (10–12 sections each) in sitemap.xml
+  // to focus crawl budget on core `/services/*` pages. The remaining 8 template-based HR/trademark
+  // sub-services stay live, indexable, and reachable via internal links, and can be re-added once
+  // core `/services/*` pages are indexed.
+  const SITEMAP_PRIORITY_SUB_SERVICE_SLUGS = new Set([
+    'monthly-accounting',
+    'annual-financial-statements',
+    'tax-filing',
+    'tax-consulting',
+    'wealth-transfer',
+    'company-registration',
+    'vat-registration',
+    'company-amendment',
+  ]);
 
   // 2. Static Canonical Pages
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -36,31 +52,31 @@ export async function buildCanonicalSitemapEntries(): Promise<MetadataRoute.Site
     },
     {
       url: `${baseUrl}/services`,
-      lastModified: SITE_STATIC_LASTMOD,
+      lastModified: SERVICES_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/services/accounting-tax`,
-      lastModified: SITE_STATIC_LASTMOD,
+      lastModified: SERVICES_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/services/audit`,
-      lastModified: SITE_STATIC_LASTMOD,
+      lastModified: SERVICES_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/services/business-registration`,
-      lastModified: SITE_STATIC_LASTMOD,
+      lastModified: SERVICES_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/services/hr-payroll`,
-      lastModified: SITE_STATIC_LASTMOD,
+      lastModified: SERVICES_LASTMOD,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -102,10 +118,12 @@ export async function buildCanonicalSitemapEntries(): Promise<MetadataRoute.Site
     },
   ];
 
-  // 3. Dynamic 16 Sub-Service Pages
-  const subServiceRoutes: MetadataRoute.Sitemap = SUB_SERVICES.map((sub) => ({
+  // 3. Priority Bespoke Deep-Dive Sub-Service Pages (8 of 16)
+  const subServiceRoutes: MetadataRoute.Sitemap = SUB_SERVICES.filter((sub) =>
+    SITEMAP_PRIORITY_SUB_SERVICE_SLUGS.has(sub.slug)
+  ).map((sub) => ({
     url: `${baseUrl}/services/${sub.slug}`,
-    lastModified: SITE_STATIC_LASTMOD,
+    lastModified: SERVICES_LASTMOD,
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
